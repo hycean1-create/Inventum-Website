@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en" style="height: auto; min-height: 100%;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventum Publishers</title>
+<meta name="description" content="Inventum Publishers is a leading open-access scientific publishing platform.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link id="heading-font-link" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link id="body-font-link" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ['var(--font-heading-name)', 'Georgia', 'serif'],
+        body: ['var(--font-body-name)', 'sans-serif'],
+      },
+      colors: {
+        brand: {
+          50: '#e8f0f8', 100: '#cfe0f0', 200: '#a3c3e3', 300: '#72a3d4',
+          400: '#4682c2', 500: '#2864a8', 600: '#1d4f8a', 700: '#184E77',
+          800: '#153e5e', 900: '#13334d'
+        }
+      },
+      spacing: { base: 'var(--space-base)' },
+      borderRadius: { small: 'var(--radius-small)', large: 'var(--radius-large)' },
+      boxShadow: {
+        custom: 'var(--shadow-custom)',
+        'custom-hover': 'var(--shadow-custom-hover)',
+        card: '0 1px 3px rgba(0,0,0,0.1)',
+        'card-hover': '0 6px 20px rgba(0,0,0,0.1)',
+      },
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --font-heading-name: 'Merriweather';
+    --font-body-name: 'Open Sans';
+    --font-heading: 'Merriweather', Georgia, serif;
+    --font-body: 'Open Sans', sans-serif;
+    --space-base: 1rem;
+    --radius-small: 2px;
+    --radius-large: 4px;
+    --shadow-custom: 0px 2px 8px rgba(0,0,0,0.08);
+    --shadow-custom-hover: 0px 6px 16px rgba(0,0,0,0.12);
+    --color-primary: #184E77;
+  }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body { background-color: #ffffff; color: #000000; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .site-header { background: #fff; border-bottom: 2px solid #184E77; }
+  .site-header.scrolled { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  .main-nav > a,
+  .main-nav > div > a {
+    color: #333; font-size: 14px; font-weight: 600;
+    padding: 20px 12px; display: block;
+    transition: color 0.15s; white-space: nowrap; position: relative;
+  }
+  .main-nav > a:hover,
+  .main-nav > div > a:hover { color: #184E77; }
+  .main-nav > a.active-nav,
+  .main-nav > div > a.active-nav { color: #184E77; }
+
+  /* Mega Menu */
+  .mega-menu-container {
+    position: absolute; top: 100%; left: 50%;
+    transform: translateX(-50%); width: 820px;
+    background: #fff; border: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 28px; display: none; z-index: 100;
+    border-top: 3px solid #184E77;
+    border-radius: 0 0 4px 4px;
+  }
+  .group:hover .mega-menu-container { display: grid; }
+  .mega-col h4 {
+    color: #184E77; font-weight: 700; font-size: 13px;
+    margin-bottom: 10px; border-bottom: 2px solid #184E77;
+    padding-bottom: 6px; font-family: var(--font-heading);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .mega-col a {
+    display: flex; align-items: center; gap-6px;
+    color: #444; font-size: 13px; padding: 5px 0;
+    transition: color 0.2s; border-bottom: 1px solid #f5f5f5;
+    text-decoration: none;
+  }
+  .mega-col a:last-child { border-bottom: none; }
+  .mega-col a:hover { color: #184E77; padding-left: 4px; }
+  .mega-col a::before { content: '›'; color: #184E77; margin-right: 6px; font-size: 14px; }
+
+  .hero-bg { background-color: #184E77; }
+
+  .journal-card {
+    border: 1px solid #e5e7eb; background: #fff;
+    transition: box-shadow 0.2s, transform 0.2s;
+    border-radius: 4px; overflow: hidden;
+  }
+  .journal-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+  .article-row { border-bottom: 1px solid #f0f0f0; transition: background 0.15s; }
+  .article-row:hover { background: #f9fbfd; }
+
+  .btn-primary { background: #184E77; color: #fff; border: none; transition: background 0.15s; cursor: pointer; }
+  .btn-primary:hover { background: #123d5e; }
+  .btn-outline { background: transparent; color: #184E77; border: 1px solid #184E77; transition: all 0.15s; cursor: pointer; }
+  .btn-outline:hover { background: #184E77; color: #fff; }
+
+  .btn-vertical {
+    display: block; width: 100%; text-align: left;
+    padding: 12px 16px; background: #f8f9fa;
+    border-left: 4px solid #184E77; color: #333;
+    font-weight: 600; font-size: 13px; margin-bottom: 8px;
+    transition: all 0.2s; cursor: pointer; border-radius: 0 2px 2px 0;
+    text-decoration: none;
+  }
+  .btn-vertical:hover { background: #184E77; color: #fff; padding-left: 22px; }
+
+  .oa-badge {
+    background: #CC0000; color: #fff; font-size: 10px;
+    font-weight: 700; padding: 2px 6px; border-radius: 2px;
+    letter-spacing: 0.5px; text-transform: uppercase; display: inline-block;
+  }
+  .type-badge {
+    background: #e0f2fe; color: #0369a1; font-size: 10px;
+    font-weight: 700; padding: 2px 6px; border-radius: 2px;
+    letter-spacing: 0.5px; text-transform: uppercase; display: inline-block;
+  }
+  .cat-badge {
+    background: #e8f0f8; color: #184E77; font-size: 10px;
+    font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    letter-spacing: 0.3px; text-transform: uppercase; display: inline-block;
+  }
+
+  .mobile-drawer { transform: translateX(-100%); transition: transform 0.3s ease; }
+  .mobile-drawer.open { transform: translateX(0); }
+  .drawer-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+  .toast-wrap {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    transform: translateY(80px); opacity: 0; transition: all 0.3s ease;
+  }
+  .toast-wrap.show { transform: translateY(0); opacity: 1; }
+
+  .admin-sidebar { background: #184E77; min-height: 100vh; }
+  .admin-nav-item {
+    color: #a8c8e8; font-size: 13px; padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; transition: all 0.15s; border-left: 3px solid transparent;
+  }
+  .admin-nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .admin-nav-item.active { background: rgba(255,255,255,0.15); color: #fff; border-left-color: #fff; }
+
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+
+  .form-label { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 4px; display: block; }
+  .form-input {
+    width: 100%; border: 1px solid #ccc; border-radius: 3px;
+    padding: 8px 12px; font-size: 14px; color: #000; background: #fff;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { outline: none; border-color: #184E77; box-shadow: 0 0 0 1px #184E77; }
+  .form-select {
+    width: 100%; border: 1px solid #ccc; border-radius: 3px;
+    padding: 8px 12px; font-size: 14px; color: #000; background: #fff;
+  }
+  .form-select:focus { outline: none; border-color: #184E77; }
+  .form-textarea {
+    width: 100%; border: 1px solid #ccc; border-radius: 3px;
+    padding: 8px 12px; font-size: 14px; color: #000; background: #fff; resize: vertical;
+  }
+  .form-textarea:focus { outline: none; border-color: #184E77; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    background: #f5f7fa; color: #333; font-weight: 700;
+    padding: 10px 14px; text-align: left; border-bottom: 2px solid #ddd;
+  }
+  .data-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: middle; }
+  .data-table tr:hover td { background: #f9fbff; }
+
+  .section-title { position: relative; padding-bottom: 10px; }
+  .section-title::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 50px; height: 3px; background: #184E77;
+  }
+
+  /* Footer */
+  .site-footer { background: #184E77; color: #fff; }
+
+  /* Quick Links Sidebar */
+  .quick-links-sidebar a {
+    display: block; padding: 10px 16px; border-bottom: 1px solid #eee;
+    color: #444; font-size: 13px; transition: all 0.2s; font-weight: 500;
+    text-decoration: none;
+  }
+  .quick-links-sidebar a:hover { background: #f0f7ff; color: #184E77; padding-left: 20px; }
+  .quick-links-sidebar a:last-child { border-bottom: none; }
+
+  .sidebar-btn {
+    display: block; width: 100%; text-align: center;
+    padding: 11px; margin-bottom: 10px; border-radius: 4px;
+    font-size: 13px; font-weight: 700; transition: all 0.2s;
+    cursor: pointer; border: none; text-decoration: none;
+  }
+  .btn-track { background: #184E77; color: white; }
+  .btn-track:hover { background: #123d5e; }
+  .btn-news { background: #184E77; color: white; }
+  .btn-news:hover { background: #123d5e; }
+
+  .logo-mark {
+    width: 42px; height: 42px; background: #184E77;
+    border-radius: 6px; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+
+  /* Journal detail tabs */
+  .tab-btn {
+    padding: 10px 20px; font-size: 13px; font-weight: 600;
+    color: #555; border-bottom: 3px solid transparent;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    background: none; border-top: none; border-left: none; border-right: none;
+  }
+  .tab-btn:hover { color: #184E77; }
+  .tab-btn.active { color: #184E77; border-bottom-color: #184E77; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  @media (max-width: 1024px) {
+    .desktop-nav { display: none !important; }
+    .mobile-nav-btn { display: block !important; }
+    .mega-menu-container { width: 100vw; left: 0; transform: none; }
+  }
+  @media (min-width: 1025px) {
+    .mobile-nav-btn { display: none !important; }
+  }
+</style>
+</head>
+<body class="font-body bg-white text-black" style="height: auto; min-height: 100%;">
+
+<!-- Toast -->
+<div id="toast" class="toast-wrap">
+  <div class="bg-gray-900 text-white px-5 py-3 rounded shadow-lg flex items-center gap-3 text-sm">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-msg">Done!</span>
+  </div>
+</div>
+
+<!-- Mobile Drawer Overlay -->
+<div id="drawer-overlay" class="drawer-overlay fixed inset-0 bg-black bg-opacity-50 z-40" onclick="closeDrawer()"></div>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="mobile-drawer fixed top-0 left-0 h-full w-72 bg-white z-50 flex flex-col shadow-xl">
+  <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+    <div class="flex items-center gap-2">
+      <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><path d="M8 32V8h8l8 12 8-12h8v24h-6V18l-6 9h-8l-6-9v14H8z" fill="white"/><circle cx="32" cy="10" r="4" fill="#4FC3F7"/></svg></div>
+      <span class="font-heading font-bold text-brand-700 text-base">Inventum</span>
+    </div>
+    <button onclick="closeDrawer()" class="p-1 text-gray-500 hover:text-gray-800">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <nav class="flex-1 overflow-y-auto py-2">
+    <a href="#" onclick="navigateTo('home');closeDrawer();" class="block px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-brand-700 border-b border-gray-100">Home</a>
+    <a href="#" onclick="navigateTo('journals');closeDrawer();" class="block px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-brand-700 border-b border-gray-100">Journals</a>
+    <a href="#" onclick="navigateTo('about');closeDrawer();" class="block px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-brand-700 border-b border-gray-100">About</a>
+    <div class="px-5 py-3 text-sm font-semibold text-gray-700 border-b border-gray-100 bg-gray-50">For Authors & Editors</div>
+    <a href="#" onclick="navigateTo('content','author-guidelines');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Author Guidelines</a>
+    <a href="#" onclick="navigateTo('content','plagiarism');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Plagiarism Policy</a>
+    <a href="#" onclick="navigateTo('content','peer-review');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Peer Review Process</a>
+    <a href="#" onclick="navigateTo('content','manuscript-guidelines');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Manuscript Guidelines</a>
+    <a href="#" onclick="navigateTo('content','membership');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Membership</a>
+    <a href="#" onclick="navigateTo('content','submission');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Online Submission</a>
+    <a href="#" onclick="navigateTo('content','processing-fee');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Processing Fee</a>
+    <a href="#" onclick="navigateTo('content','pay-online');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Pay Online</a>
+    <a href="#" onclick="navigateTo('content','editor-guidelines');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Editor Guidelines</a>
+    <a href="#" onclick="navigateTo('content','associate-editor-guidelines');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Associate Editor Guidelines</a>
+    <a href="#" onclick="navigateTo('content','reviewer-guidelines');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Reviewer Guidelines</a>
+    <a href="#" onclick="navigateTo('registration','editor');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Register as Editor</a>
+    <a href="#" onclick="navigateTo('registration','associate');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Register as Associate Editor</a>
+    <a href="#" onclick="navigateTo('registration','reviewer');closeDrawer();" class="block pl-8 pr-5 py-2 text-xs text-gray-600 hover:text-brand-700">Register as Reviewer</a>
+    <a href="#" onclick="navigateTo('content','submission');closeDrawer();" class="block px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-brand-700 border-b border-t border-gray-100">Submit Manuscript</a>
+    <a href="#" onclick="navigateTo('contact');closeDrawer();" class="block px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-brand-700 border-b border-gray-100">Contact</a>
+    <a href="#" onclick="navigateTo('admin');closeDrawer();" class="block px-5 py-3 text-sm font-semibold text-brand-700 hover:bg-blue-50 border-b border-gray-100">⚙ Admin Console</a>
+  </nav>
+</div>
+
+<!-- ===================== SITE HEADER ===================== -->
+<header id="main-header" class="site-header sticky top-0 z-30 bg-white">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between gap-4" style="height: 72px;">
+    <!-- Logo -->
+    <div class="flex items-center gap-3 cursor-pointer flex-shrink-0" onclick="navigateTo('home')">
+      <div class="logo-mark">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+          <path d="M6 32V8h7l7 11 7-11h7v24h-6V17l-5.5 8.5h-5L17 17v15H6z" fill="white"/>
+          <circle cx="33" cy="9" r="5" fill="#4FC3F7"/>
+        </svg>
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="font-heading font-bold text-brand-700 text-xl tracking-tight">Inventum</span>
+        <span class="font-body text-gray-400 text-xs tracking-widest uppercase" style="font-size:10px;">Publishers</span>
+      </div>
+    </div>
+
+    <!-- Desktop Nav -->
+    <div class="desktop-nav flex flex-1 items-center justify-end gap-0">
+      <nav class="main-nav flex items-center">
+        <a href="#" onclick="navigateTo('home')" id="nav-home" class="active-nav">Home</a>
+        <a href="#" onclick="navigateTo('journals')" id="nav-journals">Journals</a>
+        <a href="#" onclick="navigateTo('about')" id="nav-about">About</a>
+
+        <!-- Mega Menu — no arrow -->
+        <div class="group relative">
+          <a href="#" id="nav-guidelines" onclick="return false;">For Authors & Editors</a>
+          <div class="mega-menu-container grid-cols-3 gap-8">
+            <div class="mega-col">
+              <h4>For Authors</h4>
+              <a href="#" onclick="navigateTo('content','author-guidelines');return false;">Author Guidelines</a>
+              <a href="#" onclick="navigateTo('content','plagiarism');return false;">Plagiarism Policy</a>
+              <a href="#" onclick="navigateTo('content','peer-review');return false;">Peer Review Process</a>
+              <a href="#" onclick="navigateTo('content','manuscript-guidelines');return false;">Manuscript Guidelines</a>
+              <a href="#" onclick="navigateTo('content','membership');return false;">Membership</a>
+              <a href="#" onclick="navigateTo('content','submission');return false;">Online Submission System</a>
+              <a href="#" onclick="navigateTo('content','processing-fee');return false;">Processing Fee</a>
+              <a href="#" onclick="navigateTo('content','pay-online');return false;">Pay Online</a>
+            </div>
+            <div class="mega-col">
+              <h4>For Editors</h4>
+              <a href="#" onclick="navigateTo('content','editor-guidelines');return false;">Editor Guidelines</a>
+              <a href="#" onclick="navigateTo('content','associate-editor-guidelines');return false;">Associate Editor Guidelines</a>
+              <a href="#" onclick="navigateTo('content','reviewer-guidelines');return false;">Reviewer Guidelines</a>
+            </div>
+            <div class="mega-col">
+              <h4>To Register as</h4>
+              <a href="#" onclick="navigateTo('registration','editor');return false;">Editor</a>
+              <a href="#" onclick="navigateTo('registration','associate');return false;">Associate Editor</a>
+              <a href="#" onclick="navigateTo('registration','reviewer');return false;">Reviewer</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" onclick="navigateTo('content','submission')" id="nav-submit">Submit Manuscript</a>
+        <a href="#" onclick="navigateTo('contact')" id="nav-contact">Contact</a>
+        <a href="#" onclick="navigateTo('admin')" class="ml-2 px-4 py-1.5 bg-brand-700 text-white text-xs font-bold rounded hover:bg-brand-800 transition-colors">Admin</a>
+      </nav>
+
+      <div class="relative w-48 ml-3">
+        <input type="text" placeholder="Search..." class="w-full border border-gray-300 rounded-full text-xs px-4 py-1.5 focus:outline-none focus:border-brand-700 bg-gray-50">
+        <svg class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-nav-btn p-2 text-gray-600" onclick="openDrawer()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== SHARED SIDEBAR TEMPLATE ===================== -->
+<template id="sidebar-template">
+  <aside class="w-full lg:w-56 flex-shrink-0">
+    <div class="bg-white border border-gray-200 rounded overflow-hidden" style="position: sticky; top: 88px;">
+      <div style="background:#184E77;" class="px-4 py-3">
+        <span class="font-heading font-bold text-white text-sm">Quick Links</span>
+      </div>
+      <nav class="quick-links-sidebar">
+        <a href="#" onclick="navigateTo('registration');return false;">Editorial Board Registrations</a>
+        <a href="#" onclick="navigateTo('content','submission');return false;">Online Submission System</a>
+        <a href="#" onclick="navigateTo('content','peer-review');return false;">Peer Review Process</a>
+        <a href="#" onclick="showToast('Referral system coming soon!');return false;">Refer a Friend</a>
+        <a href="#" onclick="navigateTo('contact');return false;">Advertise With Us</a>
+        <a href="#" onclick="navigateTo('contact');return false;">Stay Connect</a>
+      </nav>
+      <div class="p-3 bg-gray-50 border-t border-gray-200 space-y-2">
+        <button onclick="navigateTo('track')" class="sidebar-btn btn-track">Track Article</button>
+        <button onclick="navigateTo('newsletter')" class="sidebar-btn btn-news">Newsletter</button>
+        <div class="flex justify-center pt-1">
+          <div class="flex flex-col items-center gap-1 cursor-pointer" onclick="showToast('PlagScan integration active')">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center border-2 border-brand-700">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#184E77" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
+            </div>
+            <span class="text-xs font-bold text-brand-700">PlagScan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</template>
+
+<!-- ===================== SHARED FOOTER TEMPLATE ===================== -->
+<template id="footer-template">
+  <footer class="site-footer py-10 mt-0">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 bg-white rounded flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 40 40" fill="none"><path d="M6 32V8h7l7 11 7-11h7v24h-6V17l-5.5 8.5h-5L17 17v15H6z" fill="#184E77"/><circle cx="33" cy="9" r="5" fill="#4FC3F7"/></svg>
+            </div>
+            <span class="font-heading font-bold text-white text-sm">Inventum Publishers</span>
+          </div>
+          <p class="text-blue-100 text-xs leading-relaxed">A leading open-access scientific publishing platform committed to advancing global research.</p>
+          <p class="text-blue-200 text-xs mt-3">ISSN: 2578-0271</p>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-3">Quick Links</h4>
+          <ul class="space-y-1.5 text-xs text-blue-100">
+            <li><a href="#" onclick="navigateTo('journals')" class="hover:text-white transition-colors">Browse Journals</a></li>
+            <li><a href="#" onclick="navigateTo('about')" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#" onclick="navigateTo('content','author-guidelines')" class="hover:text-white transition-colors">Author Guidelines</a></li>
+            <li><a href="#" onclick="navigateTo('content','peer-review')" class="hover:text-white transition-colors">Peer Review</a></li>
+            <li><a href="#" onclick="navigateTo('contact')" class="hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-3">Policies</h4>
+          <ul class="space-y-1.5 text-xs text-blue-100">
+            <li><a href="#" onclick="navigateTo('content','peer-review')" class="hover:text-white transition-colors">Peer Review Policy</a></li>
+            <li><a href="#" onclick="navigateTo('about','open-access')" class="hover:text-white transition-colors">Open Access Policy</a></li>
+            <li><a href="#" onclick="navigateTo('content','plagiarism')" class="hover:text-white transition-colors">Plagiarism Policy</a></li>
+            <li><a href="#" onclick="navigateTo('about','ethics')" class="hover:text-white transition-colors">Publication Ethics</a></li>
+            <li><a href="#" onclick="navigateTo('content','processing-fee')" class="hover:text-white transition-colors">Processing Fee</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-3">Newsletter</h4>
+          <p class="text-blue-100 text-xs mb-3">Stay updated with latest publications.</p>
+          <div class="flex mb-3">
+            <input type="email" placeholder="Your email" class="flex-1 bg-brand-800 border border-brand-600 text-white placeholder-blue-300 rounded-l px-3 py-2 text-xs focus:outline-none focus:border-white" style="background:#153e5e;">
+            <button onclick="showToast('Subscribed!')" class="bg-white text-brand-700 px-3 py-2 rounded-r text-xs font-bold hover:bg-gray-100">→</button>
+          </div>
+          <div class="flex gap-3 mt-2">
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+            <a href="#" class="text-blue-200 hover:text-white transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-brand-600 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2" style="border-color: rgba(255,255,255,0.2);">
+        <p class="text-blue-200 text-xs">© 2024 Inventum Publishers. All rights reserved.</p>
+        <div class="flex gap-4 text-xs text-blue-200">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+          <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<!-- ===================== PAGE: HOME ===================== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero-bg text-white py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-white bg-opacity-10 rounded px-3 py-1 mb-5 text-xs font-semibold uppercase tracking-wider border border-white border-opacity-20">
+          <span class="oa-badge">Open Access</span>
+          <span>Peer-Reviewed Research</span>
+        </div>
+        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">Advancing Science Through Open Access Publishing</h1>
+        <p class="text-blue-100 text-base leading-relaxed">Inventum Publishers is a premier open-access platform dedicated to disseminating high-quality peer-reviewed research across biology, medicine, engineering, agriculture, pharmacy, and environmental sciences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Highlights & Buttons -->
+  <section class="bg-white py-10 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Vision — wider -->
+        <div class="lg:w-5/12">
+          <h3 class="font-heading text-lg font-bold text-brand-700 mb-3 section-title">Our Vision</h3>
+          <p class="text-sm text-gray-600 leading-relaxed mt-4">To create a global knowledge ecosystem where scientific discoveries are freely accessible to all, fostering innovation and collaboration across borders and disciplines. We envision a world where researchers from every corner of the globe can contribute to and benefit from the collective body of human knowledge, unhindered by paywalls or institutional barriers. Inventum Publishers is committed to building the infrastructure, community, and culture that makes this vision a reality.</p>
+        </div>
+        <!-- Highlights — narrower, no spacing between points -->
+        <div class="lg:w-4/12">
+          <h3 class="font-heading text-lg font-bold text-brand-700 mb-3 section-title">Highlights</h3>
+          <ul class="mt-4 divide-y divide-gray-100 border border-gray-100 rounded overflow-hidden">
+            <li class="flex items-center gap-2 px-3 py-2 text-xs text-gray-700 bg-white hover:bg-blue-50 transition-colors">
+              <svg class="text-brand-700 flex-shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Rigorous Peer Review</strong> — Highest scientific integrity</span>
+            </li>
+            <li class="flex items-center gap-2 px-3 py-2 text-xs text-gray-700 bg-white hover:bg-blue-50 transition-colors">
+              <svg class="text-brand-700 flex-shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Rapid Publication</strong> — Fast-track processing</span>
+            </li>
+            <li class="flex items-center gap-2 px-3 py-2 text-xs text-gray-700 bg-white hover:bg-blue-50 transition-colors">
+              <svg class="text-brand-700 flex-shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Global Reach</strong> — Accessible worldwide</span>
+            </li>
+            <li class="flex items-center gap-2 px-3 py-2 text-xs text-gray-700 bg-white hover:bg-blue-50 transition-colors">
+              <svg class="text-brand-700 flex-shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Copyright Retention</strong> — Authors keep rights</span>
+            </li>
+            <li class="flex items-center gap-2 px-3 py-2 text-xs text-gray-700 bg-white hover:bg-blue-50 transition-colors">
+              <svg class="text-brand-700 flex-shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Indexed Journals</strong> — Wide database coverage</span>
+            </li>
+            <li class="flex items-center gap-2 px-3 py-2 text-xs text-gray-700 bg-white hover:bg-blue-50 transition-colors">
+              <svg class="text-brand-700 flex-shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Waiver Program</strong> — Support for all researchers</span>
+            </li>
+          </ul>
+        </div>
+        <!-- Vertical Buttons -->
+        <div class="lg:w-3/12 flex flex-col justify-center">
+          <a href="#" onclick="navigateTo('about','aims');return false;" class="btn-vertical">Aims & Scope</a>
+          <a href="#" onclick="navigateTo('about','why-publish');return false;" class="btn-vertical">Why Publish with us</a>
+          <a href="#" onclick="navigateTo('about','objectives');return false;" class="btn-vertical">Objectives</a>
+          <a href="#" onclick="navigateTo('about','what-we-do');return false;" class="btn-vertical">What do we do</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics Section -->
+  <section class="py-10 border-b border-gray-200" style="background:#f8fafc;">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white p-5 rounded border border-gray-200 hover:shadow-card transition-shadow">
+          <div class="w-10 h-10 bg-blue-50 text-brand-700 rounded-full flex items-center justify-center mb-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h4 class="font-heading font-bold text-brand-700 text-sm mb-2">Open Access</h4>
+          <p class="text-gray-500 text-xs leading-relaxed mb-3">We provide immediate, unrestricted access to all published articles, ensuring maximum visibility and impact for your research.</p>
+          <a href="#" onclick="navigateTo('about','open-access');return false;" class="text-brand-700 text-xs font-bold hover:underline">Read more →</a>
+        </div>
+        <div class="bg-white p-5 rounded border border-gray-200 hover:shadow-card transition-shadow">
+          <div class="w-10 h-10 bg-green-50 text-green-700 rounded-full flex items-center justify-center mb-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          </div>
+          <h4 class="font-heading font-bold text-brand-700 text-sm mb-2">Publication Ethics</h4>
+          <p class="text-gray-500 text-xs leading-relaxed mb-3">Adhering to COPE guidelines to maintain the highest standards of integrity in scientific publishing and research conduct.</p>
+          <a href="#" onclick="navigateTo('about','ethics');return false;" class="text-brand-700 text-xs font-bold hover:underline">Read more →</a>
+        </div>
+        <div class="bg-white p-5 rounded border border-gray-200 hover:shadow-card transition-shadow">
+          <div class="w-10 h-10 bg-purple-50 text-purple-700 rounded-full flex items-center justify-center mb-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h4 class="font-heading font-bold text-brand-700 text-sm mb-2">Membership</h4>
+          <p class="text-gray-500 text-xs leading-relaxed mb-3">Join our network of scholars and institutions to support open access and enjoy exclusive benefits including APC discounts.</p>
+          <a href="#" onclick="navigateTo('content','membership');return false;" class="text-brand-700 text-xs font-bold hover:underline">Read more →</a>
+        </div>
+        <div class="bg-white p-5 rounded border border-gray-200 hover:shadow-card transition-shadow">
+          <div class="w-10 h-10 bg-orange-50 text-orange-700 rounded-full flex items-center justify-center mb-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <h4 class="font-heading font-bold text-brand-700 text-sm mb-2">Financial Support</h4>
+          <p class="text-gray-500 text-xs leading-relaxed mb-3">We offer waivers and discounts to authors from low-income countries to ensure inclusivity and equal access to publishing.</p>
+          <a href="#" onclick="navigateTo('about','financial');return false;" class="text-brand-700 text-xs font-bold hover:underline">Read more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Articles with Sidebar -->
+  <section class="bg-white py-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row gap-8">
+      <div class="sidebar-container"></div>
+      <div class="flex-1">
+        <div class="flex items-end justify-between mb-5 border-b border-gray-200 pb-2">
+          <h2 class="font-heading text-xl font-bold text-brand-700 section-title">Recent Articles</h2>
+          <a href="#" onclick="navigateTo('journals');return false;" class="text-xs text-brand-700 font-semibold hover:underline">View all →</a>
+        </div>
+        <div id="home-articles-list" class="divide-y divide-gray-100 border border-gray-200 rounded bg-white"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: JOURNALS ===================== -->
+<div id="page-journals" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200">
+        <span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span>
+        <span class="mx-1">/</span>
+        <span class="text-white">Journals</span>
+      </nav>
+      <h1 class="font-heading text-2xl font-bold">Browse All Journals</h1>
+      <p class="text-blue-100 text-sm mt-1">Explore our collection of peer-reviewed open-access journals</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1">
+      <!-- Filter Bar -->
+      <div class="bg-white border border-gray-200 rounded p-4 mb-6 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="journals-search" placeholder="Search by title, ISSN or keyword..." class="form-input pl-9 text-sm" oninput="renderJournalsPage()">
+        </div>
+        <select id="journals-category" class="form-select sm:w-52" onchange="renderJournalsPage()">
+          <option value="">All Subject Categories</option>
+          <option>Biology</option><option>Medicine</option><option>Engineering</option>
+          <option>Agriculture</option><option>Pharmacy</option><option>Environmental Science</option>
+          <option>Chemistry</option><option>Physics</option>
+        </select>
+      </div>
+      <p class="text-gray-400 text-xs mb-4" id="journals-count">Loading journals...</p>
+      <div id="journals-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      <!-- Pagination -->
+      <div class="flex justify-center mt-8 gap-2">
+        <button class="px-3 py-1.5 border border-gray-300 rounded text-xs text-gray-600 hover:border-brand-700 hover:text-brand-700 transition-colors">← Prev</button>
+        <button class="px-3 py-1.5 bg-brand-700 text-white rounded text-xs">1</button>
+        <button class="px-3 py-1.5 border border-gray-300 rounded text-xs text-gray-600 hover:border-brand-700 hover:text-brand-700 transition-colors">2</button>
+        <button class="px-3 py-1.5 border border-gray-300 rounded text-xs text-gray-600 hover:border-brand-700 hover:text-brand-700 transition-colors">Next →</button>
+      </div>
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: JOURNAL DETAIL ===================== -->
+<div id="page-journal-detail" class="page">
+  <div id="journal-detail-content"></div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: ABOUT ===================== -->
+<div id="page-about" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200"><span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span><span class="mx-1">/</span><span class="text-white">About Us</span></nav>
+      <h1 class="font-heading text-2xl font-bold">About Inventum Publishers</h1>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1 space-y-10">
+
+      <!-- Who We Are — no box -->
+      <div>
+        <h2 class="font-heading text-xl font-bold text-brand-700 mb-3">Who We Are</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">Inventum Publishers is a global open-access publishing platform dedicated to the dissemination of high-quality scientific research. Founded with the belief that knowledge should be accessible to everyone, everywhere, without barriers, we have grown to become a trusted name in academic publishing across multiple disciplines.</p>
+      </div>
+
+      <div id="about-aims" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">Aims & Scope</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-3">Our aim is to provide a platform for researchers to publish their findings in a timely and efficient manner. We cover a wide range of disciplines including medicine, biology, engineering, and environmental sciences, fostering interdisciplinary collaboration and knowledge exchange.</p>
+        <p class="text-gray-600 text-sm leading-relaxed">Each journal under Inventum Publishers has a clearly defined scope, ensuring that submitted manuscripts are evaluated by experts in the relevant field. We welcome original research articles, review articles, case reports, short communications, and letters to the editor.</p>
+      </div>
+
+      <div id="about-why-publish" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">Why Publish With Us</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><div><strong>High Visibility:</strong> Open access ensures your work is seen by a global audience of researchers, clinicians, and policymakers.</div></li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><div><strong>Rigorous Peer Review:</strong> Expert feedback to improve your research quality and credibility.</div></li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><div><strong>Rapid Publication:</strong> Efficient processing times without compromising quality.</div></li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><div><strong>Copyright Retention:</strong> Authors retain full copyright of their work under Creative Commons licensing.</div></li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><div><strong>Dedicated Support:</strong> Our editorial team provides personalized assistance throughout the submission process.</div></li>
+        </ul>
+      </div>
+
+      <div id="about-objectives" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">Objectives</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-3">Our core objectives guide every decision we make as a publisher:</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>To accelerate scientific discovery by removing barriers to knowledge access.</li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>To uphold the highest ethical standards in scientific publishing.</li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>To support researchers from all regions and backgrounds, including developing nations.</li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>To foster interdisciplinary research and collaboration across scientific communities.</li>
+          <li class="flex items-start gap-2"><svg class="text-brand-700 mt-0.5 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>To continuously improve our publishing processes through technology and innovation.</li>
+        </ul>
+      </div>
+
+      <div id="about-what-we-do" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">What We Do</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-3">We manage the entire publishing lifecycle, from initial submission through peer review, production, and global dissemination. Our services include:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-start gap-3 p-3 bg-gray-50 rounded border border-gray-100">
+            <div class="w-8 h-8 bg-brand-700 rounded flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+            <div><div class="font-semibold text-xs text-gray-800 mb-0.5">Manuscript Management</div><div class="text-xs text-gray-500">End-to-end submission and review tracking</div></div>
+          </div>
+          <div class="flex items-start gap-3 p-3 bg-gray-50 rounded border border-gray-100">
+            <div class="w-8 h-8 bg-brand-700 rounded flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+            <div><div class="font-semibold text-xs text-gray-800 mb-0.5">Global Distribution</div><div class="text-xs text-gray-500">Indexed in major scientific databases</div></div>
+          </div>
+          <div class="flex items-start gap-3 p-3 bg-gray-50 rounded border border-gray-100">
+            <div class="w-8 h-8 bg-brand-700 rounded flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+            <div><div class="font-semibold text-xs text-gray-800 mb-0.5">Editorial Support</div><div class="text-xs text-gray-500">Expert guidance for authors and editors</div></div>
+          </div>
+          <div class="flex items-start gap-3 p-3 bg-gray-50 rounded border border-gray-100">
+            <div class="w-8 h-8 bg-brand-700 rounded flex items-center justify-center flex-shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+            <div><div class="font-semibold text-xs text-gray-800 mb-0.5">Article Metrics</div><div class="text-xs text-gray-500">Views, downloads, and citation tracking</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="about-open-access" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">Open Access Policy</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-3">All articles published by Inventum Publishers are made immediately available worldwide under an open access license (CC BY 4.0). This means everyone has free and unlimited access to the full-text of all articles, and everyone is free to re-use the published material if proper accreditation is given.</p>
+        <p class="text-gray-600 text-sm leading-relaxed">We believe open access accelerates scientific progress, increases the impact of research, and promotes equity in knowledge dissemination.</p>
+      </div>
+
+      <div id="about-ethics" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">Publication Ethics</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-3">We strictly adhere to the COPE (Committee on Publication Ethics) guidelines. We have zero tolerance for plagiarism, data fabrication, or authorship disputes. All manuscripts are screened for plagiarism upon submission using industry-standard tools.</p>
+        <p class="text-gray-600 text-sm leading-relaxed">Our editorial board is committed to maintaining the integrity of the scientific record. Any allegations of misconduct are investigated thoroughly and transparently.</p>
+      </div>
+
+      <div id="about-financial" class="scroll-mt-24 pt-2 border-t border-gray-100">
+        <h3 class="font-heading text-lg font-bold text-brand-700 mb-3">Financial Support</h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-3">As an open-access publisher, we charge an Article Processing Charge (APC) to cover publication costs. However, we are committed to ensuring that financial constraints do not hinder the publication of quality research.</p>
+        <p class="text-gray-600 text-sm leading-relaxed">We offer full or partial waivers to authors from low-income and lower-middle-income countries as classified by the World Bank. Researchers facing financial hardship may apply for a waiver during the submission process.</p>
+      </div>
+
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: CONTENT (Generic) ===================== -->
+<div id="page-content" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200"><span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span><span class="mx-1">/</span><span class="text-white" id="content-breadcrumb">Page</span></nav>
+      <h1 class="font-heading text-2xl font-bold" id="content-title">Page Title</h1>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1 bg-white border border-gray-200 rounded p-8">
+      <div id="content-body" class="text-sm text-gray-600 leading-relaxed space-y-4"></div>
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: REGISTRATION ===================== -->
+<div id="page-registration" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200"><span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span><span class="mx-1">/</span><span class="text-white">Editorial Board Registration</span></nav>
+      <h1 class="font-heading text-2xl font-bold">Editorial Board Registration</h1>
+      <p class="text-blue-100 text-sm mt-1">Register as an Editor, Associate Editor, or Reviewer</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1">
+      <div class="bg-white border border-gray-200 rounded p-8 max-w-3xl">
+        <p class="text-gray-600 text-sm mb-6">Join our team of experts. Please fill out the form below to register as an Editor, Associate Editor, or Reviewer.</p>
+        <form onsubmit="handleContact(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div><label class="form-label">First Name *</label><input type="text" required class="form-input"></div>
+            <div><label class="form-label">Last Name *</label><input type="text" required class="form-input"></div>
+            <div class="sm:col-span-2"><label class="form-label">Email Address *</label><input type="email" required class="form-input"></div>
+            <div class="sm:col-span-2"><label class="form-label">Affiliation / University *</label><input type="text" required class="form-input"></div>
+            <div><label class="form-label">Country *</label><input type="text" required class="form-input"></div>
+            <div><label class="form-label">Register As *</label>
+              <select id="reg-role" required class="form-select">
+                <option value="">Select Role...</option>
+                <option value="editor">Editor</option>
+                <option value="associate">Associate Editor</option>
+                <option value="reviewer">Reviewer</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2"><label class="form-label">Research Interests *</label><textarea required rows="3" class="form-textarea" placeholder="List your areas of expertise..."></textarea></div>
+            <div class="sm:col-span-2"><label class="form-label">CV / Profile URL</label><input type="url" class="form-input" placeholder="https://..."></div>
+          </div>
+          <button type="submit" class="btn-primary px-6 py-2.5 rounded text-sm font-semibold">Submit Registration</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: TRACK ARTICLE ===================== -->
+<div id="page-track" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200"><span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span><span class="mx-1">/</span><span class="text-white">Track Article</span></nav>
+      <h1 class="font-heading text-2xl font-bold">Track Your Manuscript</h1>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1">
+      <div class="bg-white border border-gray-200 rounded p-8 max-w-xl">
+        <p class="text-gray-600 text-sm mb-6">Enter your Manuscript ID to check the current status of your submission.</p>
+        <form onsubmit="handleTrack(event)" class="space-y-5">
+          <div><label class="form-label">Manuscript ID *</label><input type="text" required id="track-id" class="form-input" placeholder="e.g. INV-2024-001"></div>
+          <div class="bg-gray-50 p-3 rounded border border-gray-300 flex items-center gap-3 w-fit">
+            <input type="checkbox" required id="captcha" class="w-5 h-5 rounded">
+            <label for="captcha" class="text-sm text-gray-700 select-none cursor-pointer">I am not a robot</label>
+            <div class="ml-2 w-8 h-8 bg-white rounded-full flex items-center justify-center border border-gray-200">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary px-6 py-2.5 rounded text-sm font-semibold">Track Status</button>
+        </form>
+        <div id="track-result" class="mt-6 hidden p-5 bg-blue-50 border border-blue-200 rounded">
+          <div class="flex items-center gap-2 mb-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#184E77" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <h4 class="font-bold text-brand-700 text-sm">Manuscript Status</h4>
+          </div>
+          <div class="space-y-1 text-xs text-gray-600">
+            <p><strong>ID:</strong> <span id="track-result-id">—</span></p>
+            <p><strong>Status:</strong> <span class="text-green-700 font-semibold">Under Review</span></p>
+            <p><strong>Stage:</strong> Peer Review — Awaiting reviewer reports</p>
+            <p><strong>Submitted:</strong> October 1, 2024</p>
+            <p><strong>Expected Decision:</strong> November 15, 2024</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: NEWSLETTER ===================== -->
+<div id="page-newsletter" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200"><span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span><span class="mx-1">/</span><span class="text-white">Newsletter</span></nav>
+      <h1 class="font-heading text-2xl font-bold">Subscribe to Our Newsletter</h1>
+      <p class="text-blue-100 text-sm mt-1">Stay updated with the latest publications and announcements</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1">
+      <div class="bg-white border border-gray-200 rounded p-8 max-w-2xl">
+        <h2 class="font-heading text-lg font-bold text-brand-700 mb-2">Stay Updated with Inventum Publishers</h2>
+        <p class="text-gray-500 text-sm mb-6">Subscribe to receive the latest updates on published articles, special issues, call for papers, and conference announcements from your preferred journals.</p>
+        <form onsubmit="handleNewsletterSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div><label class="form-label">Full Name *</label><input type="text" id="nl-name" required class="form-input" placeholder="Dr. Jane Smith"></div>
+            <div><label class="form-label">Email Address *</label><input type="email" id="nl-email" required class="form-input" placeholder="jane@university.edu"></div>
+            <div><label class="form-label">Phone Number</label><input type="tel" id="nl-phone" class="form-input" placeholder="+1 (555) 000-0000"></div>
+            <div><label class="form-label">Select Journal *</label>
+              <select id="nl-journal" required class="form-select">
+                <option value="">Choose a journal...</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-start gap-2 mt-2">
+            <input type="checkbox" required id="nl-consent" class="mt-0.5 w-4 h-4">
+            <label for="nl-consent" class="text-xs text-gray-500 cursor-pointer">I agree to receive email communications from Inventum Publishers. I can unsubscribe at any time.</label>
+          </div>
+          <button type="submit" class="btn-primary px-8 py-2.5 rounded text-sm font-semibold">Subscribe Now</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: CONTACT ===================== -->
+<div id="page-contact" class="page">
+  <div style="background:#184E77;" class="text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <nav class="text-xs mb-2 text-blue-200"><span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span><span class="mx-1">/</span><span class="text-white">Contact</span></nav>
+      <h1 class="font-heading text-2xl font-bold">Contact Us</h1>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+    <div class="sidebar-container"></div>
+    <main class="flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 bg-white border border-gray-200 rounded p-6">
+          <h2 class="font-heading text-lg font-bold text-brand-700 mb-5">Send Us a Message</h2>
+          <form onsubmit="handleContact(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="form-label">Full Name *</label><input type="text" required class="form-input" placeholder="Dr. John Smith"></div>
+              <div><label class="form-label">Email *</label><input type="email" required class="form-input" placeholder="john@university.edu"></div>
+            </div>
+            <div><label class="form-label">Subject *</label>
+              <select required class="form-select"><option value="">Select subject...</option><option>Manuscript Submission</option><option>Peer Review</option><option>APC Inquiry</option><option>Technical Support</option><option>Advertising</option><option>Other</option></select>
+            </div>
+            <div><label class="form-label">Message *</label><textarea required rows="5" class="form-textarea" placeholder="Describe your inquiry..."></textarea></div>
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded text-sm font-semibold">Send Message</button>
+          </form>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-white border border-gray-200 rounded p-5">
+            <h3 class="font-heading font-bold text-brand-700 text-sm mb-4">Editorial Office</h3>
+            <div class="space-y-3">
+              <div class="flex gap-3 text-xs"><svg class="text-brand-700 flex-shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><div><div class="font-semibold text-gray-800">Address</div><div class="text-gray-500 mt-0.5">2803 Philadelphia Pike, Suite B<br>Claymont, DE 19703, USA</div></div></div>
+              <div class="flex gap-3 text-xs"><svg class="text-brand-700 flex-shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><div><div class="font-semibold text-gray-800">Email</div><a href="mailto:editorial@inventumpublishers.com" class="text-brand-700 hover:underline">editorial@inventumpublishers.com</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="footer-container"></div>
+</div>
+
+<!-- ===================== PAGE: ADMIN CONSOLE ===================== -->
+<div id="page-admin" class="page">
+  <div class="flex" style="min-height: 700px;">
+    <aside class="admin-sidebar w-56 flex-shrink-0 flex flex-col">
+      <div class="px-4 py-5 border-b border-blue-900">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 bg-white rounded flex items-center justify-center"><svg width="14" height="14" viewBox="0 0 40 40" fill="none"><path d="M6 32V8h7l7 11 7-11h7v24h-6V17l-5.5 8.5h-5L17 17v15H6z" fill="#184E77"/></svg></div>
+          <span class="font-heading font-bold text-white text-sm">Admin Console</span>
+        </div>
+      </div>
+      <nav class="flex-1 py-3">
+        <div class="px-3 mb-1">
+          <p class="text-blue-300 text-xs font-semibold uppercase tracking-wider px-3 mb-1">Overview</p>
+          <div class="admin-nav-item active" onclick="switchAdmin('dashboard', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>Dashboard
+          </div>
+        </div>
+        <div class="px-3 mt-3 mb-1">
+          <p class="text-blue-300 text-xs font-semibold uppercase tracking-wider px-3 mb-1">Journals</p>
+          <div class="admin-nav-item" onclick="switchAdmin('create-journal', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>Create Journal
+          </div>
+          <div class="admin-nav-item" onclick="switchAdmin('manage-journals', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Manage Journals
+          </div>
+        </div>
+        <div class="px-3 mt-3 mb-1">
+          <p class="text-blue-300 text-xs font-semibold uppercase tracking-wider px-3 mb-1">Articles</p>
+          <div class="admin-nav-item" onclick="switchAdmin('create-article', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>Add Article
+          </div>
+          <div class="admin-nav-item" onclick="switchAdmin('manage-articles', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>Manage Articles
+          </div>
+        </div>
+      </nav>
+      <div class="px-4 py-3 border-t border-blue-900">
+        <button onclick="navigateTo('home')" class="w-full text-left text-blue-300 text-xs hover:text-white flex items-center gap-2 transition-colors">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Back to Site
+        </button>
+      </div>
+    </aside>
+    <main class="flex-1 bg-gray-50 overflow-auto">
+      <div id="admin-dashboard" class="admin-panel active p-6">
+        <h2 class="font-heading text-xl font-bold text-brand-700 mb-1">Dashboard</h2>
+        <p class="text-gray-500 text-sm mb-6">Overview of your publishing platform</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white border border-gray-200 rounded p-4"><div class="font-heading font-bold text-2xl text-brand-700" id="admin-stat-journals">0</div><div class="text-gray-500 text-xs mt-1">Total Journals</div></div>
+          <div class="bg-white border border-gray-200 rounded p-4"><div class="font-heading font-bold text-2xl text-brand-700" id="admin-stat-articles">0</div><div class="text-gray-500 text-xs mt-1">Total Articles</div></div>
+        </div>
+      </div>
+      <div id="admin-create-journal" class="admin-panel p-6">
+        <h2 class="font-heading text-xl font-bold text-brand-700 mb-6">Create New Journal</h2>
+        <div class="bg-white border border-gray-200 rounded p-6 max-w-2xl">
+          <form id="create-journal-form" onsubmit="createJournal(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2"><label class="form-label">Journal Title *</label><input type="text" id="j-title" required class="form-input"></div>
+              <div><label class="form-label">ISSN (Online) *</label><input type="text" id="j-issn-online" required class="form-input" placeholder="XXXX-XXXX"></div>
+              <div><label class="form-label">Subject Category *</label>
+                <select id="j-category" required class="form-select">
+                  <option>Biology</option><option>Medicine</option><option>Engineering</option>
+                  <option>Agriculture</option><option>Pharmacy</option><option>Environmental Science</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2"><label class="form-label">Description *</label><textarea id="j-description" required rows="3" class="form-textarea"></textarea></div>
+              <div><label class="form-label">Cover Image URL</label><input type="url" id="j-cover" class="form-input" placeholder="https://..."></div>
+              <div><label class="form-label">Publication Frequency</label>
+                <select id="j-frequency" class="form-select"><option>Monthly</option><option>Bi-monthly</option><option>Quarterly</option><option>Continuous</option></select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded text-sm font-semibold">Create Journal</button>
+          </form>
+        </div>
+      </div>
+      <div id="admin-manage-journals" class="admin-panel p-6">
+        <h2 class="font-heading text-xl font-bold text-brand-700 mb-6">Manage Journals</h2>
+        <div class="bg-white border border-gray-200 rounded overflow-hidden">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Category</th><th>ISSN</th><th>Articles</th><th>Actions</th></tr></thead>
+            <tbody id="manage-journals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="admin-create-article" class="admin-panel p-6">
+        <h2 class="font-heading text-xl font-bold text-brand-700 mb-6">Add New Article</h2>
+        <div class="bg-white border border-gray-200 rounded p-6 max-w-2xl">
+          <form id="create-article-form" onsubmit="createArticle(event)" class="space-y-5">
+            <div><label class="form-label">Select Journal *</label><select id="a-journal" required class="form-select"></select></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2"><label class="form-label">Article Title *</label><input type="text" id="a-title" required class="form-input"></div>
+              <div class="sm:col-span-2"><label class="form-label">Authors *</label><input type="text" id="a-authors" required class="form-input" placeholder="Smith, J., Doe, A."></div>
+              <div><label class="form-label">Publication Date *</label><input type="date" id="a-date" required class="form-input"></div>
+              <div><label class="form-label">Article Type *</label>
+                <select id="a-type" required class="form-select"><option>Research Article</option><option>Review Article</option><option>Case Report</option><option>Short Communication</option><option>Letter to Editor</option></select>
+              </div>
+              <div class="sm:col-span-2"><label class="form-label">Abstract *</label><textarea id="a-abstract" required rows="5" class="form-textarea" placeholder="Enter the article abstract..."></textarea></div>
+              <div><label class="form-label">Volume</label><input type="text" id="a-volume" class="form-input" placeholder="e.g. 5"></div>
+              <div><label class="form-label">Issue</label><input type="text" id="a-issue" class="form-input" placeholder="e.g. 2"></div>
+              <div class="sm:col-span-2"><label class="form-label">DOI</label><input type="text" id="a-doi" class="form-input" placeholder="10.XXXXX/..."></div>
+            </div>
+            <button type="submit" class="btn-primary px-6 py-2.5 rounded text-sm font-semibold">Publish Article</button>
+          </form>
+        </div>
+      </div>
+      <div id="admin-manage-articles" class="admin-panel p-6">
+        <h2 class="font-heading text-xl font-bold text-brand-700 mb-6">Manage Articles</h2>
+        <div class="bg-white border border-gray-200 rounded overflow-hidden">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Journal</th><th>Type</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="manage-articles-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// ===================== DATA STORE =====================
+let journals = [
+  { id: 1, title: 'Inventum Journal of Biology & Life Sciences', issnOnline: '2578-0271', category: 'Biology', frequency: 'Quarterly', description: 'Covers molecular biology, genetics, ecology, and evolutionary biology research with a focus on novel discoveries.', cover: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=200&h=260&fit=crop', status: 'active' },
+  { id: 2, title: 'Inventum Journal of Medical Sciences', issnOnline: '2638-0641', category: 'Medicine', frequency: 'Bi-monthly', description: 'Clinical research, diagnostics, therapeutics, and public health studies from leading medical researchers.', cover: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&h=260&fit=crop', status: 'active' },
+  { id: 3, title: 'Inventum Journal of Engineering & Technology', issnOnline: '2577-8854', category: 'Engineering', frequency: 'Monthly', description: 'Mechanical, electrical, civil, and software engineering advances and applied research.', cover: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=200&h=260&fit=crop', status: 'active' },
+  { id: 4, title: 'Inventum Journal of Environmental Science', issnOnline: '2637-4943', category: 'Environmental Science', frequency: 'Quarterly', description: 'Research on climate change, ecology, conservation, and sustainable environmental management.', cover: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=260&fit=crop', status: 'active' },
+  { id: 5, title: 'Inventum Journal of Agriculture & Food Science', issnOnline: '2643-2889', category: 'Agriculture', frequency: 'Bi-monthly', description: 'Advances in crop science, soil science, food technology, and sustainable agricultural practices.', cover: 'https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=200&h=260&fit=crop', status: 'active' },
+  { id: 6, title: 'Inventum Journal of Pharmacy & Pharmacology', issnOnline: '2641-0281', category: 'Pharmacy', frequency: 'Monthly', description: 'Drug discovery, pharmacokinetics, clinical pharmacology, and pharmaceutical sciences research.', cover: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=200&h=260&fit=crop', status: 'active' },
+];
+
+let articles = [
+  { id: 1, journalId: 1, title: 'Genomic Analysis of CRISPR-Cas9 Mediated Gene Editing in Plant Disease Resistance Mechanisms', authors: 'Johnson, M.K., Patel, R.S., Williams, A.', date: '2024-06-15', type: 'Research Article', status: 'published', abstract: 'This study presents a comprehensive genomic analysis of CRISPR-Cas9 mediated gene editing in plant disease resistance mechanisms, demonstrating significant improvements in crop resilience.', volume: '5', issue: '2', doi: '10.33552/IJBLS.2024.05.000612' },
+  { id: 2, journalId: 1, title: 'Epigenetic Regulation of Stem Cell Differentiation in Neural Progenitor Populations', authors: 'Chen, X., Rodriguez, C.A., Kim, S.H.', date: '2024-03-10', type: 'Review Article', status: 'published', abstract: 'A comprehensive investigation into epigenetic mechanisms governing stem cell differentiation in neural progenitor populations.', volume: '5', issue: '1', doi: '10.33552/IJBLS.2024.05.000589' },
+  { id: 3, journalId: 2, title: 'Novel Biomarkers for Early Detection of Pancreatic Cancer: A Multi-Center Prospective Study', authors: 'Rodriguez, C.A., Kim, S.H., Patel, N.', date: '2024-06-12', type: 'Research Article', status: 'published', abstract: 'A multi-center prospective study identifying novel biomarkers for early detection of pancreatic cancer with high sensitivity and specificity.', volume: '3', issue: '3', doi: '10.33552/IJMS.2024.03.000234' },
+  { id: 4, journalId: 3, title: 'Machine Learning Applications in Structural Health Monitoring of Civil Infrastructure', authors: 'Zhang, W., Thompson, R.', date: '2024-05-20', type: 'Research Article', status: 'published', abstract: 'This paper explores the application of machine learning algorithms for real-time structural health monitoring.', volume: '7', issue: '2', doi: '10.33552/IJET.2024.07.000445' },
+  { id: 5, journalId: 4, title: 'Carbon Sequestration Potential of Restored Mangrove Ecosystems in Tropical Coastal Zones', authors: 'Nguyen, T.H., Okonkwo, A.B.', date: '2024-04-08', type: 'Research Article', status: 'published', abstract: 'Assessment of carbon sequestration rates in restored mangrove ecosystems across five tropical coastal sites.', volume: '2', issue: '1', doi: '10.33552/IJES.2024.02.000178' },
+];
+
+let nextJournalId = 7;
+let nextArticleId = 6;
+
+// ===================== CONTENT PAGES =====================
+const contentPages = {
+  'author-guidelines': {
+    title: 'Author Guidelines',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Manuscript Preparation</h3>
+    <p>Authors should submit their manuscripts in Microsoft Word (.docx) format. The text should be double-spaced with 1-inch margins on all sides. Font should be Times New Roman 12pt or Arial 11pt.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Manuscript Structure</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> <strong>Title Page:</strong> Title, authors, affiliations, corresponding author details</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> <strong>Abstract:</strong> 250–300 words, structured (Background, Methods, Results, Conclusion)</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> <strong>Keywords:</strong> 5–8 keywords</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> <strong>Introduction, Methods, Results, Discussion, Conclusion</strong></li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> <strong>References:</strong> Vancouver or APA style</li></ul>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Submission Process</h3>
+    <p>Submit manuscripts through our online submission system. All submissions are acknowledged within 48 hours. Initial editorial screening takes 3–5 business days.</p>`
+  },
+  'plagiarism': {
+    title: 'Plagiarism Policy',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Zero Tolerance Policy</h3>
+    <p>Inventum Publishers has a strict zero-tolerance policy towards plagiarism. All manuscripts are screened using PlagScan software upon submission.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Similarity Thresholds</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> Below 15%: Acceptable</li><li class="flex items-start gap-2"><span class="text-yellow-600 font-bold">!</span> 15–25%: Requires revision and explanation</li><li class="flex items-start gap-2"><span class="text-red-600 font-bold">✗</span> Above 25%: Automatic rejection</li></ul>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Self-Plagiarism</h3>
+    <p>Authors must disclose any overlap with previously published work. Republishing substantial portions of one's own work without proper attribution is considered self-plagiarism.</p>`
+  },
+  'peer-review': {
+    title: 'Peer Review Process',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Double-Blind Peer Review</h3>
+    <p>We employ a rigorous double-blind peer review process. Both the reviewer and author identities are concealed throughout the review process to ensure unbiased evaluation.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Review Timeline</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Initial editorial check: 3–5 days</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Peer review: 3–6 weeks</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Revision period: 2–4 weeks</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Final decision: 1–2 weeks after revision</li></ul>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Possible Decisions</h3>
+    <p>Accept, Minor Revision, Major Revision, or Reject. All decisions are communicated with detailed reviewer comments.</p>`
+  },
+  'manuscript-guidelines': {
+    title: 'Manuscript Guidelines',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Formatting Requirements</h3>
+    <p>Manuscripts must be prepared according to the following specifications to ensure smooth processing.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Figures & Tables</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Figures: Minimum 300 DPI, TIFF or EPS format</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Tables: Editable format, not images</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> All figures and tables must be cited in the text</li></ul>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">References</h3>
+    <p>References should follow the Vancouver style. Number references consecutively in the order they appear in the text. Use superscript numbers.</p>`
+  },
+  'membership': {
+    title: 'Membership',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Become a Member</h3>
+    <p>Inventum Publishers offers membership programs for individuals and institutions who wish to support open-access publishing and enjoy exclusive benefits.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Individual Membership Benefits</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> 20% discount on Article Processing Charges</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Priority peer review processing</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Access to exclusive webinars and workshops</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Listing in our member directory</li></ul>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Institutional Membership</h3>
+    <p>Institutions can enroll their researchers for collective benefits. Contact us for institutional pricing.</p>`
+  },
+  'submission': {
+    title: 'Online Submission System',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">How to Submit</h3>
+    <p>Our online submission system makes it easy to submit your manuscript. Follow these steps:</p>
+    <ol class="list-none space-y-2 mt-3"><li class="flex items-start gap-2"><span class="w-5 h-5 bg-brand-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">1</span> Create an account or log in to the submission portal</li><li class="flex items-start gap-2"><span class="w-5 h-5 bg-brand-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">2</span> Select the appropriate journal</li><li class="flex items-start gap-2"><span class="w-5 h-5 bg-brand-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">3</span> Upload your manuscript and supplementary files</li><li class="flex items-start gap-2"><span class="w-5 h-5 bg-brand-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">4</span> Enter author and article metadata</li><li class="flex items-start gap-2"><span class="w-5 h-5 bg-brand-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">5</span> Review and submit</li></ol>
+    <div class="mt-6"><button class="btn-primary px-6 py-2.5 rounded text-sm font-semibold" onclick="showToast('Redirecting to submission portal...')">Go to Submission Portal →</button></div>`
+  },
+  'processing-fee': {
+    title: 'Processing Fee',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Article Processing Charges (APC)</h3>
+    <p>As an open-access publisher, we charge an Article Processing Charge to cover editorial, production, and hosting costs.</p>
+    <div class="mt-4 overflow-hidden rounded border border-gray-200"><table class="w-full text-sm"><thead><tr class="bg-gray-50"><th class="text-left p-3 font-semibold text-gray-700">Article Type</th><th class="text-left p-3 font-semibold text-gray-700">APC (USD)</th></tr></thead><tbody><tr class="border-t border-gray-100"><td class="p-3">Research Article</td><td class="p-3 font-semibold text-brand-700">$900</td></tr><tr class="border-t border-gray-100 bg-gray-50"><td class="p-3">Review Article</td><td class="p-3 font-semibold text-brand-700">$800</td></tr><tr class="border-t border-gray-100"><td class="p-3">Case Report</td><td class="p-3 font-semibold text-brand-700">$600</td></tr><tr class="border-t border-gray-100 bg-gray-50"><td class="p-3">Short Communication</td><td class="p-3 font-semibold text-brand-700">$500</td></tr></tbody></table></div>
+    <p class="mt-4 text-xs text-gray-500">Waivers available for authors from low-income countries. Contact editorial@inventumpublishers.com for waiver requests.</p>`
+  },
+  'pay-online': {
+    title: 'Pay Online',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Secure Online Payment</h3>
+    <p>Pay your Article Processing Charge securely through our payment gateway. We accept all major credit cards and PayPal.</p>
+    <div class="mt-5 p-5 bg-gray-50 rounded border border-gray-200"><label class="form-label">Manuscript ID</label><input type="text" class="form-input mb-3" placeholder="INV-2024-XXX"><label class="form-label">Amount (USD)</label><input type="number" class="form-input mb-4" placeholder="900"><button class="btn-primary px-6 py-2.5 rounded text-sm font-semibold" onclick="showToast('Redirecting to secure payment...')">Proceed to Payment →</button></div>`
+  },
+  'editor-guidelines': {
+    title: 'Editor Guidelines',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Role of the Editor-in-Chief</h3>
+    <p>The Editor-in-Chief is responsible for the overall quality and direction of the journal. Key responsibilities include overseeing the peer review process, making final publication decisions, and maintaining the journal's scope and standards.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Editorial Responsibilities</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Assign manuscripts to appropriate Associate Editors</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Make final accept/reject decisions based on reviewer reports</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Ensure timely processing of all submissions</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Maintain confidentiality of all submitted manuscripts</li></ul>`
+  },
+  'associate-editor-guidelines': {
+    title: 'Associate Editor Guidelines',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Role of the Associate Editor</h3>
+    <p>Associate Editors manage the peer review process for manuscripts assigned to them. They are responsible for identifying suitable reviewers and synthesizing reviewer feedback.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Key Responsibilities</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Conduct initial assessment of assigned manuscripts</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Invite and manage 2–3 expert reviewers per manuscript</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Follow up with reviewers to ensure timely reports</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Provide recommendation to Editor-in-Chief</li></ul>`
+  },
+  'reviewer-guidelines': {
+    title: 'Reviewer Guidelines',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">How to Write a Good Review</h3>
+    <p>A constructive peer review helps authors improve their work and helps editors make informed decisions. Your review should be objective, thorough, and respectful.</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Review Checklist</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Is the research question clearly stated and significant?</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Is the methodology appropriate and well-described?</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Are the results clearly presented and statistically sound?</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Does the discussion adequately interpret the findings?</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Are references current and appropriate?</li></ul>
+    <p class="mt-4">Please complete your review within the agreed timeframe (typically 2–3 weeks). Contact us if you need an extension.</p>`
+  },
+  'ethics': {
+    title: 'Publication Ethics',
+    body: `<h3 class="font-heading font-bold text-brand-700 text-base mb-3">Our Commitment to Ethics</h3>
+    <p>Inventum Publishers is committed to maintaining the highest standards of publication ethics. We follow the guidelines set by the Committee on Publication Ethics (COPE).</p>
+    <h3 class="font-heading font-bold text-brand-700 text-base mt-5 mb-3">Author Responsibilities</h3>
+    <ul class="list-none space-y-1.5"><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Report original research only</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Disclose all conflicts of interest</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Obtain proper ethical approval for human/animal studies</li><li class="flex items-start gap-2"><span class="text-brand-700 font-bold">›</span> Ensure all listed authors have contributed meaningfully</li></ul>`
+  },
+};
+
+// ===================== NAVIGATION =====================
+function navigateTo(page, subPage = null) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  if (page === 'content' && subPage) {
+    const data = contentPages[subPage] || { title: 'Page Not Found', body: '<p>Content coming soon.</p>' };
+    document.getElementById('content-title').textContent = data.title;
+    document.getElementById('content-breadcrumb').textContent = data.title;
+    document.getElementById('content-body').innerHTML = data.body;
+    document.getElementById('page-content').classList.add('active');
+  } else if (page === 'registration') {
+    document.getElementById('page-registration').classList.add('active');
+    if (subPage) { const sel = document.getElementById('reg-role'); if (sel) sel.value = subPage; }
+  } else if (page === 'about' && subPage) {
+    document.getElementById('page-about').classList.add('active');
+    setTimeout(() => { const el = document.getElementById('about-' + subPage); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100);
+  } else {
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateNavActive(page);
+
+  if (page === 'home') renderHome();
+  if (page === 'journals') renderJournalsPage();
+  if (page === 'newsletter') populateNewsletterJournals();
+  if (page === 'admin') { renderAdminDashboard(); updateAdminJournalSelects(); }
+}
+
+function updateNavActive(page) {
+  document.querySelectorAll('.main-nav > a').forEach(a => a.classList.remove('active-nav'));
+  const map = { home: 'nav-home', journals: 'nav-journals', about: 'nav-about', contact: 'nav-contact' };
+  if (map[page]) { const el = document.getElementById(map[page]); if (el) el.classList.add('active-nav'); }
+}
+
+// ===================== MOBILE DRAWER =====================
+function openDrawer() { document.getElementById('mobile-drawer').classList.add('open'); document.getElementById('drawer-overlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeDrawer() { document.getElementById('mobile-drawer').classList.remove('open'); document.getElementById('drawer-overlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+// ===================== STICKY HEADER =====================
+window.addEventListener('scroll', () => {
+  document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===================== FORMS =====================
+function handleContact(e) { e.preventDefault(); showToast('Submitted successfully! We will get back to you shortly.'); e.target.reset(); }
+function handleTrack(e) {
+  e.preventDefault();
+  const id = document.getElementById('track-id').value;
+  document.getElementById('track-result-id').textContent = id;
+  document.getElementById('track-result').classList.remove('hidden');
+}
+function handleNewsletterSubmit(e) {
+  e.preventDefault();
+  showToast('Successfully subscribed to newsletter!');
+  e.target.reset();
+}
+
+// ===================== RENDER HOME ARTICLES =====================
+function renderHome() {
+  const list = document.getElementById('home-articles-list');
+  if (!list) return;
+  const shown = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+  list.innerHTML = shown.length ? shown.map(a => {
+    const j = journals.find(j => j.id === a.journalId);
+    return `<div class="article-row py-4 px-5">
+      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+        <span class="type-badge">${a.type}</span>
+        <span class="oa-badge">Open Access</span>
+        <span class="text-gray-400 text-xs">${j ? j.title : ''}</span>
+      </div>
+      <h3 class="font-heading font-bold text-brand-700 text-sm mb-1 cursor-pointer hover:text-blue-600 transition-colors leading-snug">${a.title}</h3>
+      <p class="text-gray-500 text-xs mb-2">${a.authors} &nbsp;·&nbsp; ${a.date}${a.volume ? ' &nbsp;·&nbsp; Vol. ' + a.volume + ', Issue ' + a.issue : ''}</p>
+      <div class="flex gap-4 text-xs font-bold">
+        <a href="#" class="text-brand-700 hover:underline flex items-center gap-1" onclick="showToast('Opening PDF...');return false;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> PDF
+        </a>
+        <a href="#" class="text-brand-700 hover:underline flex items-center gap-1" onclick="showToast('Loading full text...');return false;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Full Text
+        </a>
+        <a href="#" class="text-brand-700 hover:underline flex items-center gap-1" onclick="showToast('Loading abstract...');return false;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Abstract
+        </a>
+      </div>
+    </div>`;
+  }).join('') : '<p class="text-gray-400 text-sm py-6 px-5 text-center">No articles published yet.</p>';
+}
+
+// ===================== RENDER JOURNALS PAGE =====================
+function renderJournalsPage() {
+  const search = (document.getElementById('journals-search')?.value || '').toLowerCase();
+  const cat = document.getElementById('journals-category')?.value || '';
+  const filtered = journals.filter(j => {
+    const matchSearch = !search || j.title.toLowerCase().includes(search) || j.issnOnline.includes(search) || j.category.toLowerCase().includes(search);
+    const matchCat = !cat || j.category === cat;
+    return matchSearch && matchCat;
+  });
+  const grid = document.getElementById('journals-grid');
+  const count = document.getElementById('journals-count');
+  if (count) count.textContent = `Showing ${filtered.length} journal${filtered.length !== 1 ? 's' : ''}`;
+  if (!grid) return;
+  grid.innerHTML = filtered.length ? filtered.map(j => {
+    const artCount = articles.filter(a => a.journalId === j.id).length;
+    const coverImg = j.cover || 'https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=200&h=260&fit=crop';
+    return `<div class="journal-card flex flex-col">
+      <div class="flex gap-3 p-4 border-b border-gray-100">
+        <img src="${coverImg}" alt="${j.title}" class="w-16 h-20 object-cover rounded flex-shrink-0 border border-gray-200" loading="lazy">
+        <div class="flex-1 min-w-0">
+          <span class="cat-badge mb-2 inline-block">${j.category}</span>
+          <h3 class="font-heading font-bold text-black text-sm leading-snug mb-1 line-clamp-2">${j.title}</h3>
+          <p class="text-gray-400 text-xs">ISSN: ${j.issnOnline}</p>
+        </div>
+      </div>
+      <div class="p-4 flex-1 flex flex-col">
+        <p class="text-gray-500 text-xs leading-relaxed mb-3 flex-1">${j.description}</p>
+        <div class="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
+          <div class="text-xs text-gray-400">
+            <span class="font-semibold text-gray-600">${artCount}</span> article${artCount !== 1 ? 's' : ''} &nbsp;·&nbsp; ${j.frequency || 'Quarterly'}
+          </div>
+          <button onclick="openJournalDetail(${j.id})" class="btn-primary text-xs px-4 py-1.5 rounded font-semibold">View Journal</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') : '<p class="text-gray-400 text-sm col-span-full py-10 text-center">No journals found matching your search.</p>';
+}
+
+// ===================== JOURNAL DETAIL =====================
+function openJournalDetail(journalId) {
+  const j = journals.find(j => j.id === journalId);
+  if (!j) return;
+  const jArticles = articles.filter(a => a.journalId === journalId);
+  const coverImg = j.cover || 'https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=200&h=260&fit=crop';
+
+  const detailContent = document.getElementById('journal-detail-content');
+  detailContent.innerHTML = `
+    <div style="background:#184E77;" class="text-white py-8">
+      <div class="max-w-7xl mx-auto px-4">
+        <nav class="text-xs mb-2 text-blue-200">
+          <span class="cursor-pointer hover:text-white" onclick="navigateTo('home')">Home</span>
+          <span class="mx-1">/</span>
+          <span class="cursor-pointer hover:text-white" onclick="navigateTo('journals')">Journals</span>
+          <span class="mx-1">/</span>
+          <span class="text-white">${j.title}</span>
+        </nav>
+        <div class="flex flex-col sm:flex-row gap-5 items-start">
+          <img src="${coverImg}" alt="${j.title}" class="w-20 h-28 object-cover rounded border-2 border-white border-opacity-30 flex-shrink-0" loading="lazy">
+          <div>
+            <span class="cat-badge mb-2 inline-block" style="background:rgba(255,255,255,0.2);color:white;">${j.category}</span>
+            <h1 class="font-heading text-xl font-bold mb-1">${j.title}</h1>
+            <p class="text-blue-100 text-sm">ISSN (Online): ${j.issnOnline} &nbsp;·&nbsp; ${j.frequency || 'Quarterly'} &nbsp;·&nbsp; Open Access</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+      <div class="sidebar-container-detail w-full lg:w-56 flex-shrink-0"></div>
+      <main class="flex-1">
+        <div class="border-b border-gray-200 mb-6 flex gap-0 overflow-x-auto">
+          <button class="tab-btn active" onclick="switchTab(this,'tab-overview')">Overview</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-articles')">Articles (${jArticles.length})</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-editorial')">Editorial Board</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-submission')">Submission Guidelines</button>
+          <button class="tab-btn" onclick="switchTab(this,'tab-indexing')">Indexing</button>
+        </div>
+        <div id="tab-overview" class="tab-panel active">
+          <h3 class="font-heading font-bold text-brand-700 text-base mb-3">Aims & Scope</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">${j.description} This journal welcomes original research articles, review articles, case reports, and short communications from researchers worldwide.</p>
+          <h3 class="font-heading font-bold text-brand-700 text-base mb-3">Open Access Statement</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">All articles published in this journal are immediately available under a Creative Commons Attribution (CC BY 4.0) license, allowing unrestricted use, distribution, and reproduction.</p>
+        </div>
+        <div id="tab-articles" class="tab-panel">
+          ${jArticles.length ? jArticles.map(a => `
+            <div class="article-row py-4 px-4 border border-gray-200 rounded mb-3">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="type-badge">${a.type}</span>
+                <span class="oa-badge">Open Access</span>
+                ${a.volume ? `<span class="text-gray-400 text-xs">Vol. ${a.volume}, Issue ${a.issue}</span>` : ''}
+              </div>
+              <h4 class="font-heading font-bold text-brand-700 text-sm mb-1 leading-snug">${a.title}</h4>
+              <p class="text-gray-500 text-xs mb-2">${a.authors} &nbsp;·&nbsp; ${a.date}</p>
+              <p class="text-gray-500 text-xs mb-3 line-clamp-2">${a.abstract}</p>
+              <div class="flex gap-4 text-xs font-bold">
+                <a href="#" class="text-brand-700 hover:underline" onclick="showToast('Opening PDF...');return false;">PDF</a>
+                <a href="#" class="text-brand-700 hover:underline" onclick="showToast('Loading full text...');return false;">Full Text</a>
+                <a href="#" class="text-brand-700 hover:underline" onclick="showToast('Loading abstract...');return false;">Abstract</a>
+              </div>
+            </div>`).join('') : '<p class="text-gray-400 text-sm py-4">No articles published yet in this journal.</p>'}
+        </div>
+        <div id="tab-editorial" class="tab-panel">
+          <p class="text-gray-600 text-sm">The editorial board consists of leading experts in ${j.category}. <a href="#" onclick="navigateTo('registration');return false;" class="text-brand-700 hover:underline font-semibold">Register to join the editorial board →</a></p>
+        </div>
+        <div id="tab-submission" class="tab-panel">
+          <p class="text-gray-600 text-sm mb-3">Please follow our <a href="#" onclick="navigateTo('content','author-guidelines');return false;" class="text-brand-700 hover:underline font-semibold">Author Guidelines</a> when preparing your manuscript.</p>
+          <p class="text-gray-600 text-sm">Submit your manuscript through our <a href="#" onclick="navigateTo('content','submission');return false;" class="text-brand-700 hover:underline font-semibold">Online Submission System</a>.</p>
+        </div>
+        <div id="tab-indexing" class="tab-panel">
+          <p class="text-gray-600 text-sm mb-3">This journal is indexed in major scientific databases including Google Scholar, CrossRef, and ResearchGate.</p>
+        </div>
+      </main>
+    </div>`;
+
+  // Inject sidebar into detail page
+  const sidebarTemplate = document.getElementById('sidebar-template');
+  const detailSidebarContainer = detailContent.querySelector('.sidebar-container-detail');
+  if (detailSidebarContainer && sidebarTemplate) {
+    detailSidebarContainer.appendChild(sidebarTemplate.content.cloneNode(true));
+  }
+
+  navigateTo('journal-detail');
+}
+
+function switchTab(btn, tabId) {
+  const parent = btn.closest('main') || btn.closest('.flex-1');
+  if (parent) {
+    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  }
+  btn.classList.add('active');
+  const panel = document.getElementById(tabId);
+  if (panel) panel.classList.add('active');
+}
+
+// ===================== NEWSLETTER JOURNALS =====================
+function populateNewsletterJournals() {
+  const sel = document.getElementById('nl-journal');
+  if (sel) {
+    sel.innerHTML = '<option value="">Choose a journal...</option>' + journals.map(j => `<option value="${j.id}">${j.title}</option>`).join('');
+  }
+}
+
+// ===================== ADMIN =====================
+function switchAdmin(panel, el) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById('admin-' + panel);
+  if (target) target.classList.add('active');
+  if (el) el.classList.add('active');
+  if (panel === 'dashboard') renderAdminDashboard();
+  if (panel === 'manage-journals') renderManageJournals();
+  if (panel === 'manage-articles') renderManageArticles();
+  if (panel === 'create-article') updateAdminJournalSelects();
+}
+
+function renderAdminDashboard() {
+  const sj = document.getElementById('admin-stat-journals');
+  const sa = document.getElementById('admin-stat-articles');
+  if (sj) sj.textContent = journals.length;
+  if (sa) sa.textContent = articles.length;
+}
+
+function updateAdminJournalSelects() {
+  const sel = document.getElementById('a-journal');
+  if (sel) sel.innerHTML = '<option value="">Choose a journal...</option>' + journals.map(j => `<option value="${j.id}">${j.title}</option>`).join('');
+}
+
+function renderManageJournals() {
+  const tbody = document.getElementById('manage-journals-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = journals.map(j => {
+    const artCount = articles.filter(a => a.journalId === j.id).length;
+    return `<tr>
+      <td class="font-semibold">${j.title}</td>
+      <td><span class="cat-badge">${j.category}</span></td>
+      <td>${j.issnOnline}</td>
+      <td>${artCount}</td>
+      <td><button onclick="deleteJournal(${j.id})" class="text-xs text-red-600 hover:underline font-semibold">Delete</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderManageArticles() {
+  const tbody = document.getElementById('manage-articles-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = articles.map(a => {
+    const j = journals.find(j => j.id === a.journalId);
+    return `<tr>
+      <td class="font-semibold max-w-xs truncate">${a.title}</td>
+      <td class="text-xs text-gray-500">${j ? j.title.substring(0, 30) + '...' : '—'}</td>
+      <td><span class="type-badge">${a.type}</span></td>
+      <td>${a.date}</td>
+      <td><button onclick="deleteArticle(${a.id})" class="text-xs text-red-600 hover:underline font-semibold">Delete</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function createJournal(e) {
+  e.preventDefault();
+  journals.push({
+    id: nextJournalId++,
+    title: document.getElementById('j-title').value,
+    issnOnline: document.getElementById('j-issn-online').value,
+    category: document.getElementById('j-category').value,
+    description: document.getElementById('j-description').value,
+    cover: document.getElementById('j-cover').value || 'https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=200&h=260&fit=crop',
+    frequency: document.getElementById('j-frequency').value,
+    status: 'active'
+  });
+  showToast('Journal created successfully!');
+  document.getElementById('create-journal-form').reset();
+  switchAdmin('manage-journals', document.querySelector('.admin-nav-item:nth-child(3)'));
+  renderManageJournals();
+}
+
+function createArticle(e) {
+  e.preventDefault();
+  articles.push({
+    id: nextArticleId++,
+    journalId: parseInt(document.getElementById('a-journal').value),
+    title: document.getElementById('a-title').value,
+    authors: document.getElementById('a-authors').value,
+    date: document.getElementById('a-date').value,
+    type: document.getElementById('a-type').value,
+    abstract: document.getElementById('a-abstract').value,
+    volume: document.getElementById('a-volume').value,
+    issue: document.getElementById('a-issue').value,
+    doi: document.getElementById('a-doi').value,
+    status: 'published'
+  });
+  showToast('Article published successfully!');
+  document.getElementById('create-article-form').reset();
+  renderManageArticles();
+}
+
+function deleteJournal(id) {
+  if (confirm('Delete this journal?')) {
+    journals = journals.filter(j => j.id !== id);
+    renderManageJournals();
+    renderAdminDashboard();
+    showToast('Journal deleted.');
+  }
+}
+
+function deleteArticle(id) {
+  if (confirm('Delete this article?')) {
+    articles = articles.filter(a => a.id !== id);
+    renderManageArticles();
+    renderAdminDashboard();
+    showToast('Article deleted.');
+  }
+}
+
+// ===================== INIT =====================
+function injectSidebars() {
+  const template = document.getElementById('sidebar-template');
+  document.querySelectorAll('.sidebar-container').forEach(container => {
+    if (!container.hasChildNodes()) {
+      container.appendChild(template.content.cloneNode(true));
+    }
+  });
+}
+
+function injectFooters() {
+  const template = document.getElementById('footer-template');
+  document.querySelectorAll('.footer-container').forEach(container => {
+    if (!container.hasChildNodes()) {
+      container.appendChild(template.content.cloneNode(true));
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  injectSidebars();
+  injectFooters();
+  renderHome();
+});
+</script>
+</body>
+</html>
